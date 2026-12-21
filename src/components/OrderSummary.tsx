@@ -1,13 +1,15 @@
 import { Box, Button, Card, CardContent, Chip, Divider, Typography } from '@mui/material';
 import type { ChipProps } from '@mui/material';
-import { Download, FileText, Info, WalletCards } from 'lucide-react';
+import { Download, FileText, WalletCards } from 'lucide-react';
 import { formatMoney } from '../data/scenarios';
 import type { Order, OrderScenario, PaymentViewStatus } from '../types';
 
 const paymentConfig: Record<PaymentViewStatus, { label: string; color: ChipProps['color'] }> = {
   not_ready: { label: 'Счёт не выставлен', color: 'default' },
   unpaid: { label: 'Не оплачен', color: 'warning' },
-  paid: { label: 'Оплачен', color: 'success' },
+  partially_paid: { label: 'Оплачено частично', color: 'warning' },
+  awaiting: { label: 'Ожидается оплата', color: 'warning' },
+  paid: { label: 'Оплачено полностью', color: 'success' },
 };
 
 export default function OrderSummary({ order, scenario }: { order: Order; scenario: OrderScenario }) {
@@ -45,41 +47,29 @@ export default function OrderSummary({ order, scenario }: { order: Order; scenar
         </Box>
 
         <Box sx={{ mt: 2.5, p: 2, border: '1px solid', borderColor: 'divider', borderRadius: 2.5, bgcolor: 'grey.50' }}>
-          <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 1.25 }}>
-            <Box sx={{ color: 'primary.dark', mt: '2px' }}><FileText size={20} /></Box>
-            <Box sx={{ minWidth: 0 }}>
-              <Typography variant="subtitle2">
-                {scenario.invoiceAvailable ? `Счёт ${order.invoice.number}` : 'Счёт появится позже'}
-              </Typography>
-              <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 0.5 }}>
-                {scenario.invoiceAvailable
-                  ? `PDF · ${scenario.processedCount} позиций · готов к скачиванию`
-                  : 'Сформируем документ после подбора товаров'}
-              </Typography>
-            </Box>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.25 }}>
+            <Box sx={{ color: 'primary.dark', display: 'flex' }}><FileText size={20} /></Box>
+            <Typography variant="subtitle2">
+              {scenario.invoice ? `Счёт ${order.invoice.number}` : 'Счёт появится позже'}
+            </Typography>
           </Box>
-          {scenario.invoiceAvailable ? (
+          {scenario.invoice ? (
             <Button
               component="a"
-              href={order.invoice.url}
-              download={order.invoice.filename}
+              href={scenario.invoice.url}
+              download={scenario.invoice.filename}
               variant="contained"
               fullWidth
               startIcon={<Download size={18} />}
               sx={{ mt: 2 }}
             >
-              Скачать счёт PDF
+              Скачать
             </Button>
           ) : (
             <Button variant="outlined" fullWidth disabled sx={{ mt: 2 }}>
               Счёт пока не готов
             </Button>
           )}
-        </Box>
-
-        <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 0.75, mt: 1.5, color: 'text.secondary' }}>
-          <Info size={14} style={{ flexShrink: 0, marginTop: 3 }} />
-          <Typography variant="caption">{order.invoice.note}</Typography>
         </Box>
       </CardContent>
     </Card>

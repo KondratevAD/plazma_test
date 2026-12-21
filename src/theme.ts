@@ -1,11 +1,11 @@
 import { alpha, createTheme } from '@mui/material/styles';
 
-const primary = '#98881a';
+const primary = '#ff0719';
 const border = '#eaecf0';
 
 export const theme = createTheme({
   palette: {
-    primary: { main: primary, dark: '#7a6b15', light: '#fefce8', contrastText: '#ffffff' },
+    primary: { main: primary, dark: '#c20514', light: '#fff1f2', contrastText: '#ffffff' },
     success: { main: '#079455', dark: '#067647', light: '#ecfdf3' },
     warning: { main: '#dc6803', dark: '#b54708', light: '#fffaeb' },
     info: { main: '#1570ef', dark: '#175cd3', light: '#eff8ff' },
@@ -37,7 +37,7 @@ export const theme = createTheme({
         body: { backgroundColor: '#f9fafb' },
         '*:focus-visible': {
           outline: 'none',
-          boxShadow: `0 0 0 4px ${alpha(primary, 0.2)}`,
+          boxShadow: `0 0 0 4px ${alpha(primary, 0.18)}`,
         },
       },
     },
@@ -61,7 +61,7 @@ export const theme = createTheme({
       styleOverrides: {
         root: { height: 26, borderRadius: 999, fontSize: 12, fontWeight: 600 },
         label: { paddingLeft: 9, paddingRight: 9 },
-        colorPrimary: { backgroundColor: '#fefce8', color: '#5c5210' },
+        colorPrimary: { backgroundColor: '#fff1f2', color: '#b10817' },
         colorSuccess: { backgroundColor: '#ecfdf3', color: '#067647' },
         colorWarning: { backgroundColor: '#fffaeb', color: '#b54708' },
         colorDefault: { backgroundColor: '#f2f4f7', color: '#475467' },
@@ -90,12 +90,12 @@ export const theme = createTheme({
       styleOverrides: {
         root: {
           '& .MuiOutlinedInput-notchedOutline': { borderColor: '#d0d5dd' },
-          '&.Mui-focused': { boxShadow: `0 0 0 4px ${alpha(primary, 0.16)}` },
+          '&.Mui-focused': { boxShadow: `0 0 0 4px ${alpha(primary, 0.14)}` },
         },
       },
     },
     MuiLink: {
-      styleOverrides: { root: { color: '#5c5210', fontWeight: 600, textUnderlineOffset: 3 } },
+      styleOverrides: { root: { color: '#d10818', fontWeight: 600, textUnderlineOffset: 3 } },
     },
   },
 });

@@ -13,6 +13,7 @@ interface OrderItemsProps {
 
 export default function OrderItems({ scenario, totalCount }: OrderItemsProps) {
   const isPartial = scenario.processedCount < totalCount;
+  const matchedLabel = scenario.id === 'paid_partial' || scenario.id === 'paid_full' ? 'Оплачено' : 'Подобрано';
 
   return (
     <Card sx={{ overflow: 'hidden' }}>
@@ -45,7 +46,7 @@ export default function OrderItems({ scenario, totalCount }: OrderItemsProps) {
             {scenario.items.map((item) => (
               <TableRow key={item.id} sx={{ verticalAlign: 'top', bgcolor: item.status === 'pending' ? '#fffdf5' : 'transparent' }}>
                 <TableCell component="th" scope="row" sx={{ pl: 3, fontWeight: 400 }}>
-                  <ProductNames item={item} />
+                  <ProductNames item={item} matchedLabel={matchedLabel} showStatus />
                 </TableCell>
                 <TableCell sx={{ whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums' }}>
                   {item.quantity} {item.unit}
@@ -74,7 +75,7 @@ export default function OrderItems({ scenario, totalCount }: OrderItemsProps) {
           >
             <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 2, mb: 1.5 }}>
               <Typography variant="caption" color="text.secondary">Позиция {item.id}</Typography>
-              <ItemStatus item={item} />
+              <ItemStatus item={item} matchedLabel={matchedLabel} />
             </Box>
             <ProductNames item={item} />
             <Box component="dl" sx={{ display: 'grid', gridTemplateColumns: '0.75fr 1fr 1fr', gap: 1.5, m: 0, mt: 2.5 }}>
@@ -108,7 +109,7 @@ export default function OrderItems({ scenario, totalCount }: OrderItemsProps) {
   );
 }
 
-function ProductNames({ item }: { item: OrderItem }) {
+function ProductNames({ item, matchedLabel = 'Подобрано', showStatus = false }: { item: OrderItem; matchedLabel?: string; showStatus?: boolean }) {
   return (
     <Box>
       <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 0.4 }}>
@@ -117,10 +118,13 @@ function ProductNames({ item }: { item: OrderItem }) {
       <Typography variant="body2" sx={{ fontWeight: 600, overflowWrap: 'anywhere' }}>
         {item.clientName}
       </Typography>
-      <Box sx={{ mt: 1.5, pl: 1.5, borderLeft: '2px solid', borderColor: item.status === 'matched' ? '#d8d68f' : '#fedf89' }}>
-        <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 0.4 }}>
-          Предложение поставщика
-        </Typography>
+      <Box sx={{ mt: 1.5, pl: 1.5, borderLeft: '2px solid', borderColor: item.status === 'matched' ? '#ffb3ba' : '#fedf89' }}>
+        <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 1, mb: 0.4 }}>
+          <Typography variant="caption" color="text.secondary">
+            Предложение поставщика
+          </Typography>
+          {showStatus && <ItemStatus item={item} matchedLabel={matchedLabel} />}
+        </Box>
         {item.status === 'matched' ? (
           <>
             <Typography variant="body2" sx={{ overflowWrap: 'anywhere' }}>{item.supplierName}</Typography>
@@ -129,18 +133,16 @@ function ProductNames({ item }: { item: OrderItem }) {
             </Typography>
           </>
         ) : (
-          <Typography variant="body2" color="text.secondary">
-            Менеджер подбирает подходящий товар. Цена и срок появятся после подбора.
-          </Typography>
+          <Typography variant="body2" color="text.secondary">—</Typography>
         )}
       </Box>
     </Box>
   );
 }
 
-function ItemStatus({ item }: { item: OrderItem }) {
+function ItemStatus({ item, matchedLabel = 'Подобрано' }: { item: OrderItem; matchedLabel?: string }) {
   return item.status === 'matched' ? (
-    <Chip color="success" icon={<PackageCheck size={14} />} label="Подобрано" />
+    <Chip color="success" icon={<PackageCheck size={14} />} label={matchedLabel} />
   ) : (
     <Chip color="warning" icon={<Clock3 size={14} />} label="Ожидает подбора" />
   );

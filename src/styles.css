@@ -35,7 +35,7 @@ input {
 }
 
 .order-stepper .MuiStepLabel-label.Mui-active {
-  color: #5c5210;
+  color: #c20514;
   font-weight: 650;
 }
 
@@ -48,7 +48,7 @@ input {
 }
 
 .order-stepper .MuiStepIcon-root.Mui-active {
-  color: #98881a;
+  color: #ff0719;
 }
 
 .order-stepper .MuiStepConnector-line {
@@ -56,7 +56,7 @@ input {
 }
 
 .order-stepper .Mui-completed + .MuiStepConnector-root .MuiStepConnector-line {
-  border-color: #98881a;
+  border-color: #ff0719;
 }
 
 .order-stepper.MuiStepper-vertical .MuiStepLabel-label {

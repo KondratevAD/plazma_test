@@ -40,8 +40,8 @@ export interface Order {
   processingNote: string;
 }
 
-export type ScenarioId = 'received' | 'matching' | 'paid';
-export type PaymentViewStatus = 'not_ready' | 'unpaid' | 'paid';
+export type ScenarioId = 'received' | 'matching' | 'paid_partial' | 'ready' | 'paid_full';
+export type PaymentViewStatus = 'not_ready' | 'unpaid' | 'partially_paid' | 'awaiting' | 'paid';
 
 export interface OrderScenario {
   id: ScenarioId;
@@ -49,11 +49,14 @@ export interface OrderScenario {
   title: string;
   statusLabel: string;
   description: string;
-  nextAction: string;
+  nextAction: string | null;
   activeStep: number;
   items: OrderItem[];
   processedCount: number;
   totalKopecks: number | null;
   paymentStatus: PaymentViewStatus;
-  invoiceAvailable: boolean;
+  invoice: {
+    url: string;
+    filename: string;
+  } | null;
 }

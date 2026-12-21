@@ -30,12 +30,14 @@ export default function OrderStatus({ scenario }: { scenario: OrderScenario }) {
           <Typography color="text.secondary" sx={{ mt: 1, maxWidth: 620 }}>
             {scenario.description}
           </Typography>
-          <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 1, mt: 2.25, p: 1.5, borderRadius: 2, bgcolor: 'grey.50' }}>
-            <Box component="span" sx={{ color: 'primary.dark', lineHeight: 0, mt: '2px', flexShrink: 0 }}>
-              <Info size={17} />
+          {scenario.nextAction && (
+            <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 1, mt: 2.25, p: 1.5, borderRadius: 2, bgcolor: 'grey.50' }}>
+              <Box component="span" sx={{ color: 'primary.dark', lineHeight: 0, mt: '2px', flexShrink: 0 }}>
+                <Info size={17} />
+              </Box>
+              <Typography variant="body2" color="text.secondary">{scenario.nextAction}</Typography>
             </Box>
-            <Typography variant="body2" color="text.secondary">{scenario.nextAction}</Typography>
-          </Box>
+          )}
         </Box>
 
         <Divider sx={{ my: 3 }} />

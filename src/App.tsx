@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import {
-  AppBar, Box, Chip, Container, FormControl, InputLabel, MenuItem,
+  AppBar, Box, Container, FormControl, InputLabel, MenuItem,
   Select, Toolbar, Typography,
 } from '@mui/material';
 import type { SelectChangeEvent } from '@mui/material';
@@ -22,42 +22,36 @@ export default function App() {
 
   return (
     <Box sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
-      <AppBar position="sticky" elevation={0} sx={{ bgcolor: 'rgba(255,255,255,0.94)', color: 'text.primary', borderBottom: '1px solid', borderColor: 'divider', backdropFilter: 'blur(12px)' }}>
+      <AppBar position="sticky" elevation={0} sx={{ bgcolor: 'rgba(255,255,255,0.96)', color: 'text.primary', borderBottom: '1px solid', borderColor: 'divider', backdropFilter: 'blur(12px)' }}>
         <Toolbar sx={{ px: '0 !important' }}>
-          <Container maxWidth="xl" sx={{ maxWidth: '1200px !important', display: 'flex', alignItems: 'center', justifyContent: 'space-between', minHeight: 74, px: { xs: 2, sm: 3 } }}>
+          <Container maxWidth="xl" sx={{ maxWidth: '1200px !important', display: 'flex', alignItems: { xs: 'stretch', sm: 'center' }, justifyContent: 'space-between', flexDirection: { xs: 'column', sm: 'row' }, gap: { xs: 1.5, sm: 2 }, minHeight: { sm: 82 }, px: { xs: 2, sm: 3 }, py: { xs: 1.5, sm: 1 } }}>
             <Logo />
-            <Chip label="Учебный кабинет" variant="outlined" sx={{ display: { xs: 'none', sm: 'inline-flex' }, bgcolor: 'grey.50' }} />
+            <FormControl size="small" sx={{ width: { xs: '100%', sm: 260 }, flexShrink: 0 }}>
+              <InputLabel id="scenario-label">Сценарий демо</InputLabel>
+              <Select<ScenarioId>
+                labelId="scenario-label"
+                id="scenario"
+                value={scenarioId}
+                label="Сценарий демо"
+                onChange={handleScenarioChange}
+              >
+                {scenarioOptions.map((option) => (
+                  <MenuItem key={option.id} value={option.id}>{option.label}</MenuItem>
+                ))}
+              </Select>
+            </FormControl>
           </Container>
         </Toolbar>
       </AppBar>
 
       <Container component="main" maxWidth="xl" sx={{ maxWidth: '1200px !important', flexGrow: 1, px: { xs: 2, sm: 3 }, py: { xs: 3, sm: 4 } }}>
-        <Box sx={{ display: 'flex', alignItems: { sm: 'center' }, justifyContent: 'space-between', flexDirection: { xs: 'column', sm: 'row' }, gap: 2.5, mb: 3 }}>
-          <Box>
-            <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase' }}>
-              Мои заявки
-            </Typography>
-            <Typography variant="h1" component="h1" sx={{ mt: 0.5 }}>
-              Заявка №{order.number}
-            </Typography>
-            <Typography variant="body2" color="text.secondary" sx={{ mt: 0.75 }}>
-              Товары, стоимость и документы по вашей заявке
-            </Typography>
-          </Box>
-          <FormControl size="small" sx={{ width: { xs: '100%', sm: 260 }, flexShrink: 0 }}>
-            <InputLabel id="scenario-label">Сценарий демо</InputLabel>
-            <Select<ScenarioId>
-              labelId="scenario-label"
-              id="scenario"
-              value={scenarioId}
-              label="Сценарий демо"
-              onChange={handleScenarioChange}
-            >
-              {scenarioOptions.map((option) => (
-                <MenuItem key={option.id} value={option.id}>{option.label}</MenuItem>
-              ))}
-            </Select>
-          </FormControl>
+        <Box sx={{ mb: 3 }}>
+          <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase' }}>
+            Мои заявки
+          </Typography>
+          <Typography variant="h1" component="h1" sx={{ mt: 0.5 }}>
+            Заявка №{order.number}
+          </Typography>
         </Box>
 
         <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', lg: 'minmax(0, 1.65fr) minmax(300px, 0.85fr)' }, gap: 3, alignItems: 'start' }}>
@@ -76,7 +70,7 @@ export default function App() {
 
       <Box component="footer" sx={{ borderTop: '1px solid', borderColor: 'divider', bgcolor: 'background.paper' }}>
         <Container maxWidth="xl" sx={{ maxWidth: '1200px !important', px: { xs: 2, sm: 3 }, py: 2.5, display: 'flex', justifyContent: 'space-between', flexDirection: { xs: 'column', sm: 'row' }, gap: 0.5 }}>
-          <Typography variant="caption" color="text.secondary">Плазма · Кабинет покупателя</Typography>
+          <Typography variant="caption" color="text.secondary">Плазма Онлайн · Кабинет покупателя</Typography>
           <Typography variant="caption" color="text.secondary">Учебный прототип · Данные вымышленные</Typography>
         </Container>
       </Box>

@@ -24,9 +24,6 @@ export default function PayerCard({ payer }: { payer: Order['payer'] }) {
             </Box>
           </Box>
         </Box>
-        <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 2.5, pt: 2, borderTop: '1px solid', borderColor: 'divider' }}>
-          {payer.note}
-        </Typography>
       </CardContent>
     </Card>
   );
