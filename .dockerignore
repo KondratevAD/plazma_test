@@ -1,0 +1,10 @@
+node_modules
+dist
+.git
+.kimi-code
+doc
+*.log
+*.tsbuildinfo
+Dockerfile
+compose.yaml
+README.md

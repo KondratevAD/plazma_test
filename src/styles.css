@@ -1,0 +1,84 @@
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  background: #f9fafb;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+a,
+input {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: #fde68a;
+  color: #101828;
+}
+
+.order-stepper .MuiStepLabel-label {
+  margin-top: 10px;
+  color: #667085;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.order-stepper .MuiStepLabel-label.Mui-active {
+  color: #5c5210;
+  font-weight: 650;
+}
+
+.order-stepper .MuiStepLabel-label.Mui-completed {
+  color: #344054;
+}
+
+.order-stepper .MuiStepIcon-root {
+  color: #d0d5dd;
+}
+
+.order-stepper .MuiStepIcon-root.Mui-active {
+  color: #98881a;
+}
+
+.order-stepper .MuiStepConnector-line {
+  border-color: #eaecf0;
+}
+
+.order-stepper .Mui-completed + .MuiStepConnector-root .MuiStepConnector-line {
+  border-color: #98881a;
+}
+
+.order-stepper.MuiStepper-vertical .MuiStepLabel-label {
+  margin-top: 0;
+}
+
+.order-stepper.MuiStepper-vertical .MuiStepLabel-optional {
+  display: inline;
+  margin-left: 6px;
+}
+
+@media (max-width: 699.95px) {
+  .order-stepper .MuiStepLabel-label {
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

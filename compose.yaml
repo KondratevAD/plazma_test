@@ -1,0 +1,8 @@
+services:
+  buyer-cabinet:
+    build: .
+    image: buyer-cabinet:latest
+    container_name: buyer-cabinet
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${APP_PORT:-8080}:80"
