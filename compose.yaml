@@ -5,4 +5,49 @@ services:
     container_name: buyer-cabinet
     restart: unless-stopped
     ports:
-      - "127.0.0.1:${APP_PORT:-8080}:80"
+      - "80:80"
+      - "443:443"
+    volumes:
+      - certbot_conf:/etc/letsencrypt
+      - certbot_www:/var/www/certbot
+
+  certbot:
+    image: certbot/certbot:v4.0.0
+    container_name: buyer-cabinet-certbot
+    restart: unless-stopped
+    depends_on:
+      buyer-cabinet:
+        condition: service_healthy
+    volumes:
+      - certbot_conf:/etc/letsencrypt
+      - certbot_www:/var/www/certbot
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        if [ -f /etc/letsencrypt/live/diggaret.ru/.self-signed ]; then
+          rm -f \
+            /etc/letsencrypt/live/diggaret.ru/fullchain.pem \
+            /etc/letsencrypt/live/diggaret.ru/privkey.pem \
+            /etc/letsencrypt/live/diggaret.ru/.self-signed
+          rmdir /etc/letsencrypt/live/diggaret.ru
+        fi
+        certbot certonly \
+          --webroot \
+          --webroot-path /var/www/certbot \
+          --non-interactive \
+          --agree-tos \
+          --register-unsafely-without-email \
+          --domain diggaret.ru \
+          --cert-name diggaret.ru \
+          --keep-until-expiring \
+          --deploy-hook "touch /etc/letsencrypt/.reload-nginx" &&
+        while true; do
+          sleep 12h
+          certbot renew \
+            --quiet \
+            --deploy-hook "touch /etc/letsencrypt/.reload-nginx"
+        done
+
+volumes:
+  certbot_conf:
+  certbot_www:

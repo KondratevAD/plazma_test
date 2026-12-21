@@ -8,11 +8,17 @@ RUN npm run build
 
 FROM nginx:1.27-alpine
 
+RUN apk add --no-cache openssl
+
 COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY docker/40-tls-bootstrap.sh /usr/local/bin/tls-bootstrap.sh
+COPY docker/nginx-with-reload-watch.sh /usr/local/bin/nginx-with-reload-watch.sh
 COPY --from=build /app/dist /usr/share/nginx/html
 
-EXPOSE 80
-HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
-  CMD wget -q -O /dev/null http://127.0.0.1/ || exit 1
+RUN chmod +x /usr/local/bin/tls-bootstrap.sh /usr/local/bin/nginx-with-reload-watch.sh
 
-CMD ["nginx", "-g", "daemon off;"]
+EXPOSE 80 443
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
+  CMD wget --no-check-certificate -q -O /dev/null https://127.0.0.1/ || exit 1
+
+CMD ["/usr/local/bin/nginx-with-reload-watch.sh"]

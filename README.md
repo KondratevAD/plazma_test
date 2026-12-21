@@ -8,7 +8,8 @@
 - Vite 6 для локальной разработки и production-сборки;
 - MUI и Emotion для компонентов и темы;
 - Inter Variable, иконки Lucide;
-- Nginx в Docker для раздачи статических файлов и скачивания PDF.
+- Nginx в Docker для раздачи статических файлов, HTTPS и скачивания PDF;
+- Certbot для выпуска и автоматического продления сертификата Let’s Encrypt.
 
 Бэкенд не требуется: заявка хранится в `src/data/order.json`, демонстрационные состояния вычисляются на клиенте. Денежные значения хранятся в копейках и форматируются через `Intl.NumberFormat`.
 
@@ -30,26 +31,25 @@ npm run build
 npm run preview
 ```
 
-## Запуск в Docker
+## Docker и HTTPS на сервере
+
+Публичный адрес: `https://diggaret.ru`. Контейнеры занимают порты `80` и `443`. DNS-запись `A` домена должна указывать на сервер, порты должны быть открыты для Let’s Encrypt и посетителей. Если присутствует запись `AAAA`, она также должна указывать на работающий сервер.
 
 ```bash
 docker compose up -d --build
 ```
 
-Nginx будет доступен на `http://localhost:8080`. Проверка состояния контейнера:
+Nginx отдаёт приложение только по HTTPS. HTTP-порт используется для ACME-проверки Let’s Encrypt и отвечает на остальные запросы редиректом `308` на HTTPS.
+
+При первом запуске создаётся временный самоподписанный сертификат, после чего Certbot получает сертификат Let’s Encrypt через webroot. Маркер в общем volume запускает reload Nginx. Certbot проверяет продление каждые 12 часов; сертификат и ACME-файлы сохраняются в volumes `certbot_conf` и `certbot_www`.
+
+Проверка состояния и логов:
 
 ```bash
 docker compose ps
 docker compose logs buyer-cabinet
+docker compose logs certbot
 ```
-
-Остановка:
-
-```bash
-docker compose down
-```
-
-Для публикации на сервере нужно скопировать проект, выполнить `docker compose up -d --build` и направить внешний reverse proxy на `http://127.0.0.1:8080`. HTTPS настраивается на внешнем reverse proxy сертификатом домена. Если порт `8080` занят, задайте другой через переменную окружения, например `APP_PORT=8090 docker compose up -d --build`.
 
 Повторный деплой после изменений:
 
@@ -58,14 +58,14 @@ git pull
 docker compose up -d --build
 ```
 
-Контейнер собирает приложение через `npm ci` и `npm run build`, затем копирует `dist` в отдельный Nginx-образ. В `nginx.conf` настроены SPA fallback, кеширование статики, gzip и отдача PDF как вложения.
+Контейнер собирает приложение через `npm ci` и `npm run build`, затем копирует `dist` в отдельный Nginx-образ. В `nginx.conf` настроены TLS, HSTS, SPA fallback, кеширование статики, gzip и отдача PDF как вложения.
 
 ## CI/CD через GitHub Actions
 
 Workflow `.github/workflows/deploy.yml` выполняет:
 
 - для pull request — установку зависимостей и production-сборку;
-- для push в `main` — сборку, копирование исходников на сервер по SSH, `docker compose up -d --build` и проверку HTTP-доступности Nginx;
+- для push в `main` — сборку, копирование исходников на сервер по SSH, `docker compose up -d --build`, проверку контейнеров и публичного HTTPS;
 - при ручном запуску `Build and deploy` для ветки `main` — тот же деплой.
 
 На сервере должны быть установлены Docker Engine и Docker Compose v2. SSH-пользователю нужны права на запись в каталог проекта и запуск Docker. Для GitHub Actions создайте отдельный SSH deploy-ключ и добавьте его публичную часть в `authorized_keys` этого пользователя.
@@ -81,9 +81,9 @@ Workflow `.github/workflows/deploy.yml` выполняет:
 | `DEPLOY_SSH_KEY` | Приватный SSH-ключ целиком |
 | `DEPLOY_KNOWN_HOSTS` | Публичный ключ SSH-хоста сервера, например результат `ssh-keyscan -t ed25519 SERVER` |
 
-Необязательная переменная `APP_PORT` на вкладке **Variables** задаёт внешний порт приложения; по умолчанию используется `8080`. Секреты можно разместить на уровне репозитория или окружения `production`.
+Секреты можно разместить на уровне репозитория или окружения `production`.
 
-После деплоя внешний Nginx должен проксировать домен на `127.0.0.1:8080` и завершать TLS-соединение. Порт контейнера привязан к loopback-интерфейсу сервера.
+После деплоя workflow проверяет главную страницу и PDF по `https://diggaret.ru`, а также редирект `http://diggaret.ru` на HTTPS. Выпуск сертификата требует корректной DNS-записи и доступности сервера на портах `80` и `443`.
 
 ## Статусы и демонстрационные сценарии
 
@@ -113,7 +113,8 @@ Workflow `.github/workflows/deploy.yml` выполняет:
 - `src/data/scenarios.ts` — демонстрационные состояния и денежное форматирование;
 - `src/theme.ts` — палитра и оформление MUI;
 - `public/materials/invoice-demo.pdf` — скачиваемый учебный счёт;
-- `Dockerfile`, `compose.yaml`, `nginx.conf` — контейнеризация и раздача приложения.
+- `Dockerfile`, `compose.yaml`, `nginx.conf` — контейнеризация, HTTPS и раздача приложения;
+- `docker/` — bootstrap сертификата и reload Nginx после выпуска или продления.
 
 ## Ограничения прототипа
 
