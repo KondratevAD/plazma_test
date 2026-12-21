@@ -63,10 +63,6 @@ input {
   margin-top: 0;
 }
 
-.order-stepper.MuiStepper-vertical .MuiStepLabel-optional {
-  display: inline;
-  margin-left: 6px;
-}
 
 @media (max-width: 699.95px) {
   .order-stepper .MuiStepLabel-label {

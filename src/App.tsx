@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import {
-  AppBar, Box, Container, FormControl, InputLabel, MenuItem,
+  AppBar, Box, Container, FormControl, MenuItem,
   Select, Toolbar, Typography,
 } from '@mui/material';
 import type { SelectChangeEvent } from '@mui/material';
@@ -22,24 +22,31 @@ export default function App() {
 
   return (
     <Box sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
-      <AppBar position="sticky" elevation={0} sx={{ bgcolor: 'rgba(255,255,255,0.96)', color: 'text.primary', borderBottom: '1px solid', borderColor: 'divider', backdropFilter: 'blur(12px)' }}>
+      <Box component="aside" aria-label="Технические настройки демонстрации" sx={{ bgcolor: 'grey.900', color: 'white' }}>
+        <Container maxWidth="xl" sx={{ maxWidth: '1200px !important', display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: { xs: 1, sm: 2 }, px: { xs: 2, sm: 3 }, py: 1 }}>
+          <Typography variant="caption" sx={{ color: 'grey.300', fontWeight: 650, letterSpacing: '0.07em', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>
+            Демо-режим
+          </Typography>
+          <FormControl size="small" sx={{ width: { xs: 220, sm: 260 }, flexShrink: 0 }}>
+            <Select<ScenarioId>
+              id="scenario"
+              value={scenarioId}
+              onChange={handleScenarioChange}
+              inputProps={{ 'aria-label': 'Сценарий демо' }}
+              sx={{ bgcolor: 'background.paper', borderRadius: 2 }}
+            >
+              {scenarioOptions.map((option) => (
+                <MenuItem key={option.id} value={option.id}>{option.label}</MenuItem>
+              ))}
+            </Select>
+          </FormControl>
+        </Container>
+      </Box>
+
+      <AppBar position="sticky" elevation={0} sx={{ bgcolor: 'rgba(255,255,255,0.96)', color: 'text.primary', borderBottom: '1px solid', borderColor: 'divider', backdropFilter: 'blur(12px)', top: 0 }}>
         <Toolbar sx={{ px: '0 !important' }}>
-          <Container maxWidth="xl" sx={{ maxWidth: '1200px !important', display: 'flex', alignItems: { xs: 'stretch', sm: 'center' }, justifyContent: 'space-between', flexDirection: { xs: 'column', sm: 'row' }, gap: { xs: 1.5, sm: 2 }, minHeight: { sm: 82 }, px: { xs: 2, sm: 3 }, py: { xs: 1.5, sm: 1 } }}>
+          <Container maxWidth="xl" sx={{ maxWidth: '1200px !important', display: 'flex', alignItems: 'center', minHeight: { xs: 68, sm: 82 }, px: { xs: 2, sm: 3 }, py: 1 }}>
             <Logo />
-            <FormControl size="small" sx={{ width: { xs: '100%', sm: 260 }, flexShrink: 0 }}>
-              <InputLabel id="scenario-label">Сценарий демо</InputLabel>
-              <Select<ScenarioId>
-                labelId="scenario-label"
-                id="scenario"
-                value={scenarioId}
-                label="Сценарий демо"
-                onChange={handleScenarioChange}
-              >
-                {scenarioOptions.map((option) => (
-                  <MenuItem key={option.id} value={option.id}>{option.label}</MenuItem>
-                ))}
-              </Select>
-            </FormControl>
           </Container>
         </Toolbar>
       </AppBar>

@@ -55,7 +55,6 @@ export default function OrderStatus({ scenario }: { scenario: OrderScenario }) {
             <Step key={label} completed={index < scenario.activeStep}>
               <StepLabel
                 slots={{ stepIcon: index < scenario.activeStep ? CompletedStepIcon : undefined }}
-                optional={index === scenario.activeStep ? <Typography variant="caption" color="primary.dark">Сейчас</Typography> : undefined}
               >
                 {label}
               </StepLabel>

@@ -20,9 +20,6 @@ export default function OrderItems({ scenario, totalCount }: OrderItemsProps) {
       <Box sx={{ p: { xs: 2.5, sm: 3 }, display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 2 }}>
         <Box>
           <Typography variant="h3" component="h2">Товарные позиции</Typography>
-          <Typography variant="body2" color="text.secondary" sx={{ mt: 0.75 }}>
-            Исходные позиции заявки и предложения поставщиков
-          </Typography>
         </Box>
         <Chip
           color={scenario.processedCount > 0 ? 'primary' : 'default'}
@@ -74,7 +71,7 @@ export default function OrderItems({ scenario, totalCount }: OrderItemsProps) {
             sx={{ p: 2.5, borderTop: '1px solid', borderColor: 'divider', bgcolor: item.status === 'pending' ? '#fffdf5' : 'transparent' }}
           >
             <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 2, mb: 1.5 }}>
-              <Typography variant="caption" color="text.secondary">Позиция {item.id}</Typography>
+              <Typography variant="caption" color="text.secondary">№{item.id}</Typography>
               <ItemStatus item={item} matchedLabel={matchedLabel} />
             </Box>
             <ProductNames item={item} />
@@ -112,9 +109,6 @@ export default function OrderItems({ scenario, totalCount }: OrderItemsProps) {
 function ProductNames({ item, matchedLabel = 'Подобрано', showStatus = false }: { item: OrderItem; matchedLabel?: string; showStatus?: boolean }) {
   return (
     <Box>
-      <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 0.4 }}>
-        Вы запросили
-      </Typography>
       <Typography variant="body2" sx={{ fontWeight: 600, overflowWrap: 'anywhere' }}>
         {item.clientName}
       </Typography>
@@ -164,7 +158,7 @@ function ShippingInfo({ item }: { item: OrderItem }) {
     <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 0.75, color: item.shippingEta ? 'text.secondary' : 'warning.dark' }}>
       <Truck size={16} style={{ flexShrink: 0, marginTop: 2 }} />
       <Typography variant="caption" sx={{ color: 'inherit' }}>
-        {item.shippingEta ?? 'Срок будет известен после подбора'}
+        {item.shippingEta ?? 'Срок и цена будет известен после подбора'}
       </Typography>
     </Box>
   );
