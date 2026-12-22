@@ -13,7 +13,7 @@ import { getScenario, order, scenarioOptions } from './data/scenarios';
 import type { ScenarioId } from './types';
 
 export default function App() {
-  const [scenarioId, setScenarioId] = useState<ScenarioId>('matching');
+  const [scenarioId, setScenarioId] = useState<ScenarioId>('received');
   const scenario = useMemo(() => getScenario(scenarioId), [scenarioId]);
 
   const handleScenarioChange = (event: SelectChangeEvent<ScenarioId>) => {

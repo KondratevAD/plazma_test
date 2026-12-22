@@ -6,8 +6,6 @@ import type { Order, OrderScenario, PaymentViewStatus } from '../types';
 
 const paymentConfig: Record<PaymentViewStatus, { label: string; color: ChipProps['color'] }> = {
   not_ready: { label: 'Счёт не выставлен', color: 'default' },
-  unpaid: { label: 'Не оплачен', color: 'warning' },
-  partially_paid: { label: 'Оплачено частично', color: 'warning' },
   awaiting: { label: 'Ожидается оплата', color: 'warning' },
   paid: { label: 'Оплачено полностью', color: 'success' },
 };

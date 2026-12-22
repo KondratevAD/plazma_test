@@ -6,7 +6,6 @@ export const order = orderData as Order;
 export const scenarioOptions: { id: ScenarioId; label: string }[] = [
   { id: 'received', label: 'Заявка получена' },
   { id: 'matching', label: 'Подбор товаров · 9 из 10' },
-  { id: 'paid_partial', label: 'Оплачено частично' },
   { id: 'ready', label: 'Подбор товара полностью' },
   { id: 'paid_full', label: 'Оплачено полностью' },
 ];
@@ -34,7 +33,6 @@ const matchedLastItem: OrderItem = {
   status: 'matched',
 };
 
-const partialInvoice = { url: order.invoice.url, filename: order.invoice.filename };
 const fullInvoice = { url: '/materials/invoice-full-demo.pdf', filename: 'invoice-full-demo.pdf' };
 
 export function getScenario(id: ScenarioId): OrderScenario {
@@ -62,25 +60,16 @@ export function getScenario(id: ScenarioId): OrderScenario {
       title: 'Подбираем товары',
       statusLabel: 'Подбор товаров',
       description: 'По 9 из 10 позиций уже есть предложения. Оставшаяся позиция ещё в работе.',
-      nextAction: 'Счёт на подобранные позиции уже доступен. Итог может измениться после завершения подбора.',
-      paymentStatus: 'unpaid',
-      invoice: partialInvoice,
-      activeStep: 1,
-    },
-    paid_partial: {
-      title: 'Оплачено частично',
-      statusLabel: 'Подбор товаров',
-      description: 'Оплата по 9 подобранным позициям отмечена. Оставшаяся позиция ещё в работе.',
-      nextAction: 'По оплаченным позициям действий не требуется. Продолжаем подбор последней позиции.',
-      paymentStatus: 'partially_paid',
-      invoice: partialInvoice,
+      nextAction: 'Итог может измениться после завершения подбора.',
+      paymentStatus: 'not_ready',
+      invoice: null,
       activeStep: 1,
     },
     ready: {
-      title: 'Предложение готово',
-      statusLabel: 'Предложение готово',
+      title: 'Ожидается оплата',
+      statusLabel: 'Ожидается оплата',
       description: 'Все 10 позиций подобраны. Проверьте предложение, стоимость и сроки отгрузки.',
-      nextAction: 'Счёт на полный заказ готов. Ожидается оплата.',
+      nextAction: 'Счёт на полный заказ готов.',
       paymentStatus: 'awaiting',
       invoice: fullInvoice,
       activeStep: 2,
