@@ -17,14 +17,14 @@ export default function OrderStatus({ scenario }: { scenario: OrderScenario }) {
   const isMobile = useMediaQuery('(max-width:699.95px)');
 
   return (
-    <Card>
+    <Card sx={{ height: '100%' }}>
       <CardContent sx={{ p: { xs: 2.5, sm: 3 } }}>
         <Box aria-live="polite">
           <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 2, mb: 2.5 }}>
             <Box sx={{ width: 44, height: 44, borderRadius: 2.5, display: 'grid', placeItems: 'center', bgcolor: 'primary.light', color: 'primary.dark' }}>
               <PackageSearch size={23} strokeWidth={1.8} />
             </Box>
-            <Chip color="primary" label={scenario.statusLabel} />
+            <Chip color={scenario.paymentStatus === 'awaiting' ? 'warning' : 'primary'} label={scenario.statusLabel} />
           </Box>
           <Typography variant="h2" component="h2">{scenario.title}</Typography>
           <Typography color="text.secondary" sx={{ mt: 1, maxWidth: 620 }}>

@@ -74,7 +74,7 @@ export default function App() {
           </Button>
         </Box>
 
-        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', lg: 'minmax(0, 1.65fr) minmax(300px, 0.85fr)' }, gap: 3, alignItems: 'start' }}>
+        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', lg: 'minmax(0, 1.65fr) minmax(300px, 0.85fr)' }, gap: 3, alignItems: 'stretch' }}>
           <OrderStatus scenario={scenario} />
           <OrderSummary order={order} scenario={scenario} />
         </Box>

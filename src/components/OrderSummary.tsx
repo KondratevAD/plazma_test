@@ -16,7 +16,7 @@ export default function OrderSummary({ order, scenario }: { order: Order; scenar
   const isPartial = scenario.processedCount < order.totalCount;
 
   return (
-    <Card>
+    <Card sx={{ height: '100%' }}>
       <CardContent sx={{ p: 3 }}>
         <Typography variant="subtitle1">Стоимость и документы</Typography>
         <Box sx={{ mt: 2.5 }}>
@@ -26,13 +26,11 @@ export default function OrderSummary({ order, scenario }: { order: Order; scenar
           <Typography sx={{ mt: 0.5, fontSize: 30, lineHeight: 1.25, fontWeight: 700, letterSpacing: '-0.035em', fontVariantNumeric: 'tabular-nums' }}>
             {scenario.totalKopecks === null ? 'Уточняется' : formatMoney(scenario.totalKopecks)}
           </Typography>
-          <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 0.75 }}>
-            {scenario.totalKopecks === null
-              ? 'Стоимость появится после подбора товаров'
-              : isPartial
-                ? `За ${scenario.processedCount} оценённых позиций. Оставшаяся позиция в итог не включена.`
-                : `За все ${scenario.processedCount} позиций`}
-          </Typography>
+          {scenario.totalKopecks === null && (
+            <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 0.75 }}>
+              Стоимость появится после подбора товаров
+            </Typography>
+          )}
         </Box>
 
         <Divider sx={{ my: 2.5 }} />
