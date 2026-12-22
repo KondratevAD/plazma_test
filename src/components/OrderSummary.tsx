@@ -3,6 +3,7 @@ import type { ChipProps } from '@mui/material';
 import { Download, FileText, WalletCards } from 'lucide-react';
 import { formatMoney } from '../data/scenarios';
 import type { Order, OrderScenario, PaymentViewStatus } from '../types';
+import PayerDetails from './PayerDetails';
 
 const paymentConfig: Record<PaymentViewStatus, { label: string; color: ChipProps['color'] }> = {
   not_ready: { label: 'Счёт не выставлен', color: 'default' },
@@ -44,14 +45,12 @@ export default function OrderSummary({ order, scenario }: { order: Order; scenar
           <Chip label={payment.label} color={payment.color} />
         </Box>
 
-        <Box sx={{ mt: 2.5, p: 2, border: '1px solid', borderColor: 'divider', borderRadius: 2.5, bgcolor: 'grey.50' }}>
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.25 }}>
-            <Box sx={{ color: 'primary.dark', display: 'flex' }}><FileText size={20} /></Box>
-            <Typography variant="subtitle2">
-              {scenario.invoice ? `Счёт ${order.invoice.number}` : 'Счёт появится позже'}
-            </Typography>
-          </Box>
-          {scenario.invoice ? (
+        {scenario.invoice && (
+          <Box sx={{ mt: 2.5, p: 2, border: '1px solid', borderColor: 'divider', borderRadius: 2.5, bgcolor: 'grey.50' }}>
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.25 }}>
+              <Box sx={{ color: 'primary.dark', display: 'flex' }}><FileText size={20} /></Box>
+              <Typography variant="subtitle2">Счёт {order.invoice.number}</Typography>
+            </Box>
             <Button
               component="a"
               href={scenario.invoice.url}
@@ -63,12 +62,11 @@ export default function OrderSummary({ order, scenario }: { order: Order; scenar
             >
               Скачать
             </Button>
-          ) : (
-            <Button variant="outlined" fullWidth disabled sx={{ mt: 2 }}>
-              Счёт пока не готов
-            </Button>
-          )}
-        </Box>
+          </Box>
+        )}
+
+        <Divider sx={{ my: 2.5 }} />
+        <PayerDetails payer={order.payer} />
       </CardContent>
     </Card>
   );

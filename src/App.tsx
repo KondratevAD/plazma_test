@@ -1,14 +1,14 @@
 import { useMemo, useState } from 'react';
 import {
-  AppBar, Box, Container, FormControl, MenuItem,
+  AppBar, Box, Button, Container, FormControl, MenuItem,
   Select, Toolbar, Typography,
 } from '@mui/material';
 import type { SelectChangeEvent } from '@mui/material';
+import { MessageCircle } from 'lucide-react';
 import Logo from './components/Logo';
 import OrderItems from './components/OrderItems';
 import OrderStatus from './components/OrderStatus';
 import OrderSummary from './components/OrderSummary';
-import PayerCard from './components/PayerCard';
 import { getScenario, order, scenarioOptions } from './data/scenarios';
 import type { ScenarioId } from './types';
 
@@ -52,13 +52,26 @@ export default function App() {
       </AppBar>
 
       <Container component="main" maxWidth="xl" sx={{ maxWidth: '1200px !important', flexGrow: 1, px: { xs: 2, sm: 3 }, py: { xs: 3, sm: 4 } }}>
-        <Box sx={{ mb: 3 }}>
-          <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase' }}>
-            Мои заявки
-          </Typography>
-          <Typography variant="h1" component="h1" sx={{ mt: 0.5 }}>
-            Заявка №{order.number}
-          </Typography>
+        <Box sx={{ mb: 3, display: 'flex', alignItems: { sm: 'center' }, justifyContent: 'space-between', flexDirection: { xs: 'column', sm: 'row' }, gap: 2 }}>
+          <Box>
+            <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase' }}>
+              Мои заявки
+            </Typography>
+            <Typography variant="h1" component="h1" sx={{ mt: 0.5 }}>
+              Заявка №{order.number}
+            </Typography>
+          </Box>
+          <Button
+            component="a"
+            href="https://plazma-online.ru/contacts/"
+            target="_blank"
+            rel="noreferrer"
+            variant="outlined"
+            startIcon={<MessageCircle size={18} />}
+            sx={{ alignSelf: { xs: 'stretch', sm: 'auto' } }}
+          >
+            Связаться с менеджером
+          </Button>
         </Box>
 
         <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', lg: 'minmax(0, 1.65fr) minmax(300px, 0.85fr)' }, gap: 3, alignItems: 'start' }}>
@@ -70,9 +83,6 @@ export default function App() {
           <OrderItems scenario={scenario} totalCount={order.totalCount} />
         </Box>
 
-        <Box sx={{ mt: 3 }}>
-          <PayerCard payer={order.payer} />
-        </Box>
       </Container>
 
       <Box component="footer" sx={{ borderTop: '1px solid', borderColor: 'divider', bgcolor: 'background.paper' }}>

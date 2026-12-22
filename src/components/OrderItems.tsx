@@ -13,7 +13,7 @@ interface OrderItemsProps {
 
 export default function OrderItems({ scenario, totalCount }: OrderItemsProps) {
   const isPartial = scenario.processedCount < totalCount;
-  const matchedLabel = scenario.id === 'paid_full' ? 'Оплачено' : 'Подобрано';
+  const matchedLabel = scenario.id === 'paid_full' || scenario.id === 'shipping' ? 'Оплачено' : 'Подобрано';
 
   return (
     <Card sx={{ overflow: 'hidden' }}>

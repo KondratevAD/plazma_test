@@ -40,7 +40,7 @@ export interface Order {
   processingNote: string;
 }
 
-export type ScenarioId = 'received' | 'matching' | 'ready' | 'paid_full';
+export type ScenarioId = 'received' | 'matching' | 'ready' | 'paid_full' | 'shipping';
 export type PaymentViewStatus = 'not_ready' | 'awaiting' | 'paid';
 
 export interface OrderScenario {
