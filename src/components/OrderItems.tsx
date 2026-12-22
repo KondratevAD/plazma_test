@@ -85,7 +85,7 @@ export default function OrderItems({ scenario, totalCount }: OrderItemsProps) {
         ))}
       </Box>
 
-      <Box sx={{ p: { xs: 2.5, sm: 3 }, borderTop: '1px solid #ffc7cd', bgcolor: 'primary.light', display: 'flex', alignItems: { xs: 'flex-start', sm: 'center' }, justifyContent: 'space-between', flexDirection: { xs: 'column', sm: 'row' }, gap: 1.5 }}>
+      <Box sx={{ p: { xs: 2.5, sm: 3 }, borderTop: '1px solid', borderColor: 'divider', bgcolor: 'background.paper', display: 'flex', alignItems: { xs: 'flex-start', sm: 'center' }, justifyContent: 'space-between', flexDirection: { xs: 'column', sm: 'row' }, gap: 1.5 }}>
         <Box>
           <Typography variant="subtitle2">
             {scenario.totalKopecks === null ? 'Итог пока не рассчитан' : isPartial ? 'Итого по оценённым позициям' : 'Итого по заявке'}
@@ -98,7 +98,7 @@ export default function OrderItems({ scenario, totalCount }: OrderItemsProps) {
                 : 'Все товарные позиции включены'}
           </Typography>
         </Box>
-        <Typography sx={{ color: 'primary.dark', fontSize: 22, fontWeight: 700, letterSpacing: '-0.02em', whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums' }}>
+        <Typography sx={{ fontSize: 22, fontWeight: 700, letterSpacing: '-0.02em', whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums' }}>
           {scenario.totalKopecks === null ? '—' : formatMoney(scenario.totalKopecks)}
         </Typography>
       </Box>
